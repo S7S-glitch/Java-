@@ -1,0 +1,58 @@
+SETS — Class Guide (29 Java files)
+
+01 app.Main                    — Creates objects and runs the 3 required tests.
+
+MODEL — بيانات المشروع
+02 model.Event                 — Abstract base class; final code, title, price.
+03 model.Concert               — Price = basePrice + stageFee.
+04 model.Conference            — Price = basePrice + days * mealFeePerDay.
+05 model.SportsMatch           — Price = basePrice + stadiumSurcharge.
+06 model.EventCatalog          — Stores events, prevents duplicate codes.
+07 model.Customer              — Name, email and phone.
+08 model.BookingItem           — Event + quantity.
+09 model.Booking               — Items, discount, paid/cancelled, amountPaid.
+
+DISCOUNT — الخصومات
+10 discount.DiscountStrategy   — Interface: apply(total).
+11 discount.NoDiscount         — Original total.
+12 discount.PercentageDiscount — Subtracts a percentage.
+13 discount.FixedAmountDiscount— Subtracts a fixed value, floor = 0.
+
+PAYMENT — الدفع
+14 payment.Payable             — Interface: pay(amount).
+15 payment.Refundable          — Interface: refund(amount).
+16 payment.CreditCardPayment   — 16-digit card; pay and refund.
+17 payment.WalletPayment       — Balance validation; pay and refund.
+18 payment.CashPayment         — Pay only.
+
+REFUND — استرداد الأموال
+19 refund.RefundPolicy         — Interface: calculateRefund(amountPaid).
+20 refund.FullRefundPolicy     — Refund 100%.
+21 refund.HalfRefundPolicy     — Refund 50%.
+
+NOTIFICATION — الإشعارات
+22 notification.NotificationChannel — Interface: getRecipient, send.
+23 notification.EmailNotification   — Sends to customer's email.
+24 notification.SmsNotification     — Sends to customer's phone.
+
+REPOSITORY — التخزين
+25 repository.BookingRepository         — Interface for save, findById, findAll.
+26 repository.InMemoryBookingRepository — ArrayList storage.
+
+SERVICE — إدارة العمليات
+27 service.BookingService      — Creates, adds, discounts, checks out, cancels.
+
+EXCEPTION — الأخطاء
+28 exception.PaymentFailedException    — Declined payment.
+29 exception.BookingNotFoundException  — Unknown booking ID.
+
+Workflow:
+Main -> BookingService -> BookingRepository -> Booking
+                        -> DiscountStrategy -> discounted total
+                        -> Payable -> payment
+                        -> NotificationChannel -> confirmation
+                        -> RefundPolicy -> Refundable -> cancellation notice
+
+Test 1: 500 * 2 = 1000; 10% discount => 900; full refund = 900.
+Test 2: Same booking; wallet 2000 - 900 + 450 = 1550; half refund = 450.
+Test 3: Wallet 100 cannot pay 900; exception; paid remains false.

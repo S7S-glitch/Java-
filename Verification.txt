@@ -1,0 +1,34 @@
+PASS: concert price
+PASS: conference price
+PASS: sports price
+PASS: polymorphic event catalog
+PASS: duplicate event code rejected
+PASS: catalog list protected
+PASS: negative price rejected
+PASS: no discount
+PASS: percentage discount
+PASS: fixed discount floor
+PASS: invalid credit card declined
+Paid 1.0 in Cash.
+PASS: cash accepts payment
+PASS: email recipient
+PASS: SMS recipient
+PASS: booking totals
+PASS: booking list protected
+PASS: repository list protected
+PASS: unpaid cancellation rejected
+Paid 900.0 via Wallet. Remaining balance: 1100.0
+[SMS to 01012345678]: Booking B1 confirmed. Amount paid: 900.0
+PASS: successful checkout
+PASS: double payment rejected before charge
+PASS: paid booking protected
+PASS: paid discount protected
+Refunded 450.0 back to Wallet. New balance: 1550.0
+[SMS to 01012345678]: Booking B1 cancelled. Refunded amount: 450.0
+PASS: half refund uses paid amount
+PASS: double cancellation rejected before refund
+PASS: declined payment leaves state unchanged
+PASS: missing booking exception
+PASS: full refund
+PASS: unique sequential booking IDs
+All 28 verification checks passed.

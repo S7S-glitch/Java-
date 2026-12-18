@@ -1,0 +1,55 @@
+SETS — OOP & SOLID Checklist
+______________________________
+
+1. Inheritance
+Concert, Conference and SportsMatch extend Event, inheriting the shared event
+code, title and base price.
+العناصر الثلاثة ترث البيانات المشتركة من Event بدل تكرارها.
+
+2. Encapsulation
+Event has private final fields. Concert, Conference, SportsMatch and Customer
+validate data in setters; Booking controls state changes and returns a copy of
+its item list.
+البيانات private ويتم التحقق منها، ولا يتم تعديل حالة الحجز مباشرة.
+
+3. Abstract class
+Event is abstract and declares calculateTicketPrice(), so a generic Event
+cannot be instantiated and concrete event classes provide their own price.
+لا يمكن إنشاء Object من Event مباشرة؛ كل نوع يحدد سعره بنفسه.
+
+4. Polymorphism
+Booking.calculateOriginalTotal() calls Event.calculateTicketPrice() for every
+item, regardless of whether it contains a Concert, Conference or SportsMatch.
+نفس الاستدعاء يختار التنفيذ الصحيح لكل نوع من الأحداث.
+
+5. SRP — Single Responsibility Principle
+Booking calculates booking totals; WalletPayment handles wallet transactions;
+InMemoryBookingRepository stores bookings; BookingService coordinates workflow.
+كل كلاس له مسؤولية واضحة ومحددة.
+
+6. OCP — Open/Closed Principle
+New discount strategies, payment methods, refund policies or notification
+channels can implement existing interfaces without changing BookingService.
+إضافة نوع جديد لا تتطلب تعديل منطق الحجز القديم.
+
+7. LSP — Liskov Substitution Principle
+Concert, Conference and SportsMatch can replace Event wherever it is required;
+all provide their pricing formula and reject negative input prices.
+أي نوع Event يمكن استخدامه مكان الأب مع الحفاظ على سلوك التسعير المطلوب.
+
+8. ISP — Interface Segregation Principle
+Payable and Refundable are separate; CashPayment implements only Payable,
+while WalletPayment and CreditCardPayment implement both.
+فصل الدفع والاسترداد يمنع إجبار CashPayment على تنفيذ استرداد غير مدعوم.
+
+9. DIP — Dependency Inversion Principle
+BookingService receives BookingRepository, RefundPolicy and NotificationChannel
+through its constructor and uses Payable, Refundable and DiscountStrategy in
+its methods without depending on concrete implementations.
+الخدمة تعتمد على interfaces وليس Classes محددة، مما يسهل تبديل التنفيذ.
+
+Design note:
+NotificationChannel retains send(String recipient, String message) and adds
+getRecipient(Customer). EmailNotification selects the email address;
+SmsNotification selects the phone number. BookingService uses the interface,
+so no instanceof or channel-specific if/else is needed.

@@ -1,0 +1,28 @@
+=== TEST 1: Normal Booking + Full Refund + Email ===
+Ticket price: 500.0
+Original total: 1000.0
+Total after discount: 900.0
+Paid 900.0 via Credit Card (Hassan Ali).
+[EMAIL to hassan@example.com]: Booking B1 confirmed. Amount paid: 900.0
+Paid amount: 900.0 | Paid flag: true
+Refunded 900.0 back to Credit Card (Hassan Ali).
+[EMAIL to hassan@example.com]: Booking B1 cancelled. Refunded amount: 900.0
+Cancelled flag: true
+Expected IllegalStateException on second cancel: Booking B1 is already cancelled.
+
+=== TEST 2: Swap Test (Wallet + Half Refund + SMS) ===
+Ticket price: 500.0
+Original total: 1000.0
+Total after discount: 900.0
+Paid 900.0 via Wallet. Remaining balance: 1100.0
+[SMS to 01000000002]: Booking B1 confirmed. Amount paid: 900.0
+Paid amount: 900.0 | Paid flag: true
+Refunded 450.0 back to Wallet. New balance: 1550.0
+[SMS to 01000000002]: Booking B1 cancelled. Refunded amount: 450.0
+Cancelled flag: true
+Expected IllegalStateException on second cancel: Booking B1 is already cancelled.
+
+=== TEST 3: Failed Payment (Low Wallet Balance) ===
+Total after discount: 900.0
+Expected PaymentFailedException: Payment declined for booking B1
+Booking paid status after failure: false
